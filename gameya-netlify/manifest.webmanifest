@@ -1,0 +1,26 @@
+{
+  "name": "جمعية — إدارة الجمعيات الشهرية",
+  "short_name": "جمعية",
+  "description": "تطبيق يعمل بدون إنترنت لمتابعة أقساط الجمعية الشهرية والأعضاء ودور القبض.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a3d46",
+  "theme_color": "#0f5c63",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "متابعة الدفعات", "short_name": "الدفعات", "url": "./index.html#payments", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "الأعضاء", "short_name": "الأعضاء", "url": "./index.html#members", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

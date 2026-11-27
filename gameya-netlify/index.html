@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>جمعية — إدارة الجمعيات الشهرية</title>
+  <meta name="description" content="تطبيق يعمل بدون إنترنت لمتابعة أقساط الجمعية الشهرية والأعضاء ودور القبض.">
+  <meta name="theme-color" content="#0f5c63" id="metaTheme">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="جمعية">
+  <link rel="preload" href="fonts/cairo-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // apply saved theme before first paint (no flash)
+    try {
+      var t = localStorage.getItem('gameya-theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pay" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M7 15h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 5.3a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.7 2.4 3 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5m0 0L8 9m4-4 4 4M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="" width="38" height="38">
+      <b>جمعية</b>
+    </div>
+    <div class="spacer"></div>
+    <span class="status-chip" id="statusChip" role="status" aria-live="polite">
+      <span class="dot"></span><span id="statusText">محفوظ على جهازك</span>
+    </span>
+    <button class="icon-btn theme-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح / الداكن" title="تبديل الوضع">
+      <svg class="moon"><use href="#i-moon"/></svg>
+      <svg class="sun"><use href="#i-sun"/></svg>
+    </button>
+  </header>
+
+  <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+    <button data-view="home" aria-current="page"><svg><use href="#i-home"/></svg><span>الرئيسية</span></button>
+    <button data-view="payments"><svg><use href="#i-pay"/></svg><span>الدفعات</span></button>
+    <button data-view="members"><svg><use href="#i-users"/></svg><span>الأعضاء</span></button>
+    <button data-view="settings"><svg><use href="#i-cog"/></svg><span>الإعداد</span></button>
+  </nav>
+
+  <main id="main">
+
+    <!-- ================= HOME ================= -->
+    <section class="view active" id="view-home" aria-label="الرئيسية">
+      <div class="hero">
+        <div class="hero-text">
+          <h1 id="heroName">جمعية</h1>
+          <p class="sub" id="heroSub">إيد في إيد… كل شهر خطوة</p>
+          <div class="chips" id="heroChips"></div>
+        </div>
+        <div class="stage" id="stage" aria-hidden="true">
+          <div class="scene" id="scene">
+            <div class="floor"></div>
+            <div class="ring" id="ring"></div>
+            <div class="hub"><img src="icons/icon-512.png" alt=""></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="two-col">
+        <div class="card" id="monthCard"></div>
+        <div class="card">
+          <div class="month-line"><h3>جدول القبض</h3><span class="small muted">من يقبض كل شهر</span></div>
+          <div class="schedule" id="schedule"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAYMENTS ================= -->
+    <section class="view" id="view-payments" aria-label="متابعة الدفعات">
+      <div class="card month-switch">
+        <button class="icon-btn" id="monthPrev" aria-label="الشهر السابق"><svg><use href="#i-next"/></svg></button>
+        <div class="title"><b id="monthTitle">—</b><span id="monthSub">—</span></div>
+        <button class="icon-btn" id="monthNext" aria-label="الشهر التالي"><svg><use href="#i-prev"/></svg></button>
+      </div>
+      <div class="month-strip" id="monthStrip" aria-label="اختيار الشهر"></div>
+
+      <div class="card" style="margin-top:10px" id="paySummary"></div>
+
+      <div class="toolbar">
+        <div class="search">
+          <svg><use href="#i-search"/></svg>
+          <input class="input" id="search" type="search" placeholder="ابحث باسم العضو" aria-label="بحث باسم العضو" autocomplete="off">
+        </div>
+        <div class="seg" id="filterSeg" role="group" aria-label="تصفية">
+          <button data-f="all" aria-pressed="true">الكل<span class="count"></span></button>
+          <button data-f="paid" aria-pressed="false">دفع<span class="count"></span></button>
+          <button data-f="unpaid" aria-pressed="false">لم يدفع<span class="count"></span></button>
+        </div>
+      </div>
+
+      <div class="list" id="payList"></div>
+    </section>
+
+    <!-- ================= MEMBERS ================= -->
+    <section class="view" id="view-members" aria-label="الأعضاء">
+      <div class="section-head">
+        <div><h2>الأعضاء</h2><p class="muted small" id="memberHint">رتّب الأعضاء حسب دور القبض.</p></div>
+        <div class="btn-row">
+          <button class="btn ghost sm" id="shuffleBtn"><svg><use href="#i-dice"/></svg>قرعة عشوائية</button>
+          <button class="btn sm" id="addMemberBtn"><svg><use href="#i-plus"/></svg>إضافة عضو</button>
+        </div>
+      </div>
+      <div class="list" id="memberList"></div>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section class="view" id="view-settings" aria-label="الإعداد">
+      <div class="section-head"><h2>إعداد الجمعية</h2></div>
+      <div class="settings-grid">
+        <form class="card" id="setupForm" novalidate>
+          <div class="field">
+            <label for="sName">اسم الجمعية</label>
+            <input class="input" id="sName" required maxlength="60" placeholder="مثال: جمعية العيلة">
+          </div>
+          <div class="grid-2 stack-sm">
+            <div class="field">
+              <label for="sStart">تاريخ البداية</label>
+              <input class="input" id="sStart" type="date" required>
+            </div>
+            <div class="field">
+              <label for="sEnd">تاريخ النهاية</label>
+              <input class="input" id="sEnd" type="date">
+              <span class="hint">يتغير تلقائياً مع عدد الأشهر</span>
+            </div>
+          </div>
+          <div class="grid-2 stack-sm">
+            <div class="field">
+              <label for="sMonths">عدد الأشهر</label>
+              <input class="input" id="sMonths" type="number" inputmode="numeric" min="1" max="60" required>
+            </div>
+            <div class="field">
+              <label for="sAmount">القسط الشهري لكل عضو</label>
+              <input class="input" id="sAmount" type="number" inputmode="decimal" min="0" step="any" required>
+            </div>
+          </div>
+          <div class="grid-2 stack-sm">
+            <div class="field">
+              <label for="sCurrency">العملة</label>
+              <input class="input" id="sCurrency" maxlength="12" placeholder="ج.م">
+            </div>
+            <div class="field">
+              <label for="sDigits">شكل الأرقام</label>
+              <select class="input" id="sDigits">
+                <option value="latn">1 2 3 (لاتينية)</option>
+                <option value="arab">١ ٢ ٣ (عربية)</option>
+              </select>
+            </div>
+          </div>
+          <div class="card" style="background:var(--surface-2);box-shadow:none;margin-bottom:14px" id="poolPreview"></div>
+          <button class="btn" type="submit" style="width:100%">حفظ الإعداد</button>
+        </form>
+
+        <div style="display:grid;gap:14px">
+          <div class="card">
+            <h3>النسخ الاحتياطي</h3>
+            <p class="muted small" style="margin:4px 0 12px">بياناتك محفوظة على هذا الجهاز فقط. احتفظ بنسخة بشكل دوري.</p>
+            <p class="small" id="lastBackup" style="margin-bottom:12px"></p>
+            <div class="btn-row">
+              <button class="btn" id="exportJson"><svg><use href="#i-download"/></svg>نسخة JSON</button>
+              <button class="btn ghost" id="exportCsv"><svg><use href="#i-download"/></svg>جدول CSV</button>
+              <button class="btn ghost" id="importBtn"><svg><use href="#i-upload"/></svg>استرجاع نسخة</button>
+              <input type="file" id="importFile" accept="application/json,.json" hidden>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>منطقة الحذف</h3>
+            <p class="muted small" style="margin:4px 0 12px">يمسح كل البيانات من هذا الجهاز ولا يمكن التراجع.</p>
+            <button class="btn danger" id="wipeBtn"><svg><use href="#i-trash"/></svg>حذف كل البيانات</button>
+          </div>
+
+          <div class="card about" id="about">
+            <img src="icons/icon-512.png" alt="شعار جمعية" width="84" height="84">
+            <h3 style="margin-top:10px">جمعية</h3>
+            <p class="muted small">إيد في إيد — تطبيق يعمل بدون إنترنت</p>
+            <p class="credit">صُمّم بواسطة هاني بشارة</p>
+            <p class="muted small" style="margin-top:6px">الإصدار 1.0</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">صُمّم بواسطة <b>هاني بشارة</b> · جمعية — إيد في إيد</footer>
+  </main>
+</div>
+
+<!-- ================= SHEETS ================= -->
+<div class="scrim" id="scrim"></div>
+
+<div class="sheet" id="memberSheet" role="dialog" aria-modal="true" aria-labelledby="memberSheetTitle">
+  <div class="grab"></div>
+  <h3 id="memberSheetTitle">إضافة عضو</h3>
+  <form id="memberForm" novalidate>
+    <div class="field">
+      <label for="mName">اسم العضو</label>
+      <input class="input" id="mName" required maxlength="60" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="mPhone">رقم الهاتف (اختياري)</label>
+      <input class="input" id="mPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="mShares">عدد الحصص</label>
+      <input class="input" id="mShares" type="number" inputmode="numeric" min="1" max="10" value="1">
+      <span class="hint">العضو بحصتين يدفع ضعف القسط الشهري.</span>
+    </div>
+    <div class="field">
+      <label for="mNotes">ملاحظات (اختياري)</label>
+      <textarea class="input" id="mNotes" maxlength="300"></textarea>
+    </div>
+    <div class="foot">
+      <button type="button" class="btn ghost" data-close>إلغاء</button>
+      <button type="submit" class="btn">حفظ</button>
+    </div>
+  </form>
+</div>
+
+<div class="sheet" id="paySheet" role="dialog" aria-modal="true" aria-labelledby="paySheetTitle">
+  <div class="grab"></div>
+  <h3 id="paySheetTitle">تفاصيل الدفعة</h3>
+  <p class="muted small" id="paySheetSub" style="margin:-8px 0 14px"></p>
+  <form id="payForm" novalidate>
+    <div class="field">
+      <label>الحالة</label>
+      <div class="seg full" id="payStatusSeg" role="group" aria-label="حالة الدفع">
+        <button type="button" data-s="paid" aria-pressed="false">دفع</button>
+        <button type="button" data-s="partial" aria-pressed="false">جزئي</button>
+        <button type="button" data-s="unpaid" aria-pressed="false">لم يدفع</button>
+      </div>
+    </div>
+    <div class="grid-2 stack-sm">
+      <div class="field">
+        <label for="pAmount">المبلغ المدفوع</label>
+        <input class="input" id="pAmount" type="number" inputmode="decimal" min="0" step="any">
+        <span class="hint" id="pDue"></span>
+      </div>
+      <div class="field">
+        <label for="pDate">تاريخ الدفع</label>
+        <input class="input" id="pDate" type="date">
+      </div>
+    </div>
+    <div class="field">
+      <label for="pNote">ملاحظة</label>
+      <textarea class="input" id="pNote" maxlength="300" placeholder="مثال: دفع كاش / تحويل"></textarea>
+    </div>
+    <div class="foot">
+      <button type="button" class="btn ghost" data-close>إلغاء</button>
+      <button type="submit" class="btn">حفظ</button>
+    </div>
+  </form>
+</div>
+
+<div class="sheet" id="confirmSheet" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="grab"></div>
+  <h3 id="confirmTitle">تأكيد</h3>
+  <p class="muted" id="confirmMsg" style="margin-bottom:16px"></p>
+  <div class="foot">
+    <button type="button" class="btn ghost" data-close>إلغاء</button>
+    <button type="button" class="btn danger" id="confirmOk">تأكيد</button>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
